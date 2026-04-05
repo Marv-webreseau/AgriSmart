@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Maïs",
+    "emoji": "🌽",
+    "image": "assets/images/crops/maize.jpg",
+    "season": "Saison des pluies",
+    "months": "Avril – Juillet",
+    "duration": "3 à 4 mois",
+    "difficulty": "Facile",
+    "water": "Moyen",
+    "tips": "Planter après les premières pluies. Éviter les sols trop secs. Espacer les plants de 25 cm."
+  },
+  {
+    "name": "Manioc",
+    "emoji": "🌿",
+    "image": "assets/images/crops/cassava.jpg",
+    "season": "Toute l'année",
+    "months": "Janvier – Décembre",
+    "duration": "8 à 12 mois",
+    "difficulty": "Très facile",
+    "water": "Faible",
+    "tips": "Résiste bien à la sécheresse. Peu d'entretien nécessaire. Idéal pour les débutants."
+  },
+  {
+    "name": "Tomate",
+    "emoji": "🍅",
+    "image": "assets/images/crops/tomato.jpg",
+    "season": "Saison sèche contrôlée",
+    "months": "Novembre – Février",
+    "duration": "2 à 3 mois",
+    "difficulty": "Moyen",
+    "water": "Élevé",
+    "tips": "Besoin d'eau régulière et beaucoup de soleil. Surveiller les maladies fongiques."
+  },
+  {
+    "name": "Riz",
+    "emoji": "🌾",
+    "image": "assets/images/crops/rice.jpg",
+    "season": "Zones humides / saison des pluies",
+    "months": "Juin – Octobre",
+    "duration": "3 à 5 mois",
+    "difficulty": "Moyen",
+    "water": "Très élevé",
+    "tips": "A besoin de beaucoup d'eau, idéal en bas-fonds. Maintenir une lame d'eau constante."
+  },
+  {
+    "name": "Arachide",
+    "emoji": "🥜",
+    "image": "assets/images/crops/peanut.jpg",
+    "season": "Saison des pluies",
+    "months": "Mai – Août",
+    "duration": "3 à 4 mois",
+    "difficulty": "Facile",
+    "water": "Faible",
+    "tips": "Préférer un sol léger et bien drainé. Éviter les sols argileux et compacts."
+  }
+]

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriSmart - Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <img src="assets/images/ui/logo.png.jpeg" class="logo-small" alt="AgriSmart">
+      <span class="topbar-brand">Agri<span>Smart</span></span>
+    </div>
+    <div class="topbar-right">
+      <a href="index.html" style="font-size:0.85rem; color:var(--text-muted); font-weight:500;">🏠 Accueil</a>
+      <button id="modeBtn" class="btn-mode" onclick="toggleMode()">🌙 Mode Nuit</button>
+    </div>
+  </header>
+
+  <!-- DASHBOARD HEADER -->
+  <div class="dashboard-header">
+    <h2>Tableau de bord</h2>
+    <p>Sélectionne une section pour commencer</p>
+  </div>
+
+  <!-- CARTES PRINCIPALES -->
+  <section class="grid" id="mainGrid">
+    <div class="card" onclick="openSection('weather')" style="animation-delay:0s">
+      <img src="assets/images/weather/sunny.png.jpeg" alt="Météo">
+      <h3>Météo</h3>
+      <p>Conseils du jour</p>
+    </div>
+    <div class="card" onclick="openSection('crops')" style="animation-delay:0.1s">
+      <img src="assets/images/crops/maize.jpg.jpeg" alt="Cultures">
+      <h3>Cultures</h3>
+      <p>Fiches cultures</p>
+    </div>
+    <div class="card" onclick="openSection('market')" style="animation-delay:0.2s">
+      <img src="assets/images/misc/farm.jpg.jpeg" alt="Marché">
+      <h3>Marché</h3>
+      <p>Prix du marché</p>
+    </div>
+    <div class="card" onclick="openSection('chat')" style="animation-delay:0.3s">
+      <img src="assets/images/chat/bot.png.jpeg" alt="Assistant">
+      <h3>Assistant</h3>
+      <p>Chatbot agricole</p>
+    </div>
+  </section>
+
+  <!-- SECTION METEO -->
+  <section id="weather" class="section">
+    <div class="section-header">
+      <h2>🌦️ Météo Agricole</h2>
+      <button class="btn-back" onclick="closeSection()">← Retour</button>
+    </div>
+    <div id="weatherBox"></div>
+  </section>
+
+  <!-- SECTION CULTURES -->
+  <section id="crops" class="section">
+    <div class="section-header">
+      <h2>🌱 Cultures</h2>
+      <button class="btn-back" onclick="closeSection()">← Retour</button>
+    </div>
+    <div class="grid" id="cropsBox">
+      <div class="crop-card">
+        <img src="assets/images/crops/maize.jpg.jpeg" alt="Maïs">
+        <div class="crop-info">
+          <h3>Maïs</h3>
+          <span class="crop-tag">Saison des pluies • 3-4 mois</span>
+          <p>Planter après les premières pluies. Éviter les sols trop secs.</p>
+        </div>
+      </div>
+      <div class="crop-card">
+        <img src="assets/images/crops/cassava.jpg.jpeg" alt="Manioc">
+        <div class="crop-info">
+          <h3>Manioc</h3>
+          <span class="crop-tag">Toute l'année • 8-12 mois</span>
+          <p>Résiste bien à la sécheresse. Peu d'entretien nécessaire.</p>
+        </div>
+      </div>
+      <div class="crop-card">
+        <img src="assets/images/crops/tomato.jpg.jpeg" alt="Tomate">
+        <div class="crop-info">
+          <h3>Tomate</h3>
+          <span class="crop-tag">Saison sèche • 2-3 mois</span>
+          <p>Besoin d'eau régulière et beaucoup de soleil.</p>
+        </div>
+      </div>
+      <div class="crop-card">
+        <img src="assets/images/crops/rice.jpg.jpeg" alt="Riz">
+        <div class="crop-info">
+          <h3>Riz</h3>
+          <span class="crop-tag">Zones humides • 3-5 mois</span>
+          <p>A besoin de beaucoup d'eau, idéal en bas-fonds.</p>
+        </div>
+      </div>
+      <div class="crop-card">
+        <img src="assets/images/crops/peanut.jpg.jpeg" alt="Arachide">
+        <div class="crop-info">
+          <h3>Arachide</h3>
+          <span class="crop-tag">Saison des pluies • 3-4 mois</span>
+          <p>Préférer un sol léger et bien drainé.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION MARCHE -->
+  <section id="market" class="section">
+    <div class="section-header">
+      <h2>📈 Prix du marché</h2>
+      <button class="btn-back" onclick="closeSection()">← Retour</button>
+    </div>
+    <div class="search-bar">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Rechercher un produit..."
+        onkeyup="handleSearchKey(event)"
+      >
+      <button onclick="searchProduct()">🔍 Rechercher</button>
+    </div>
+    <div id="marketBox" class="market-grid"></div>
+  </section>
+
+  <!-- SECTION CHATBOT -->
+  <section id="chat" class="section">
+    <div class="section-header">
+      <h2>🤖 Assistant agricole</h2>
+      <button class="btn-back" onclick="closeSection()">← Retour</button>
+    </div>
+    <div class="chat-wrapper">
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-input-area">
+        <input
+          type="text"
+          id="chatInput"
+          placeholder="Pose ta question ici..."
+          onkeyup="handleChatKey(event)"
+        >
+        <button class="chat-send-btn" onclick="sendMessage()">➤</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="page-footer">
+    <p>AgriSmart © 2025 — <a href="index.html">Accueil</a> · <a href="about.html">À propos</a></p>
+    <p style="margin-top:8px; font-size:0.8rem; color:var(--text-muted);">
+       Conçu & développé par <strong style="color:var(--green-main);">Marvin</strong> — Tous droits réservés
+    </p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/market.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>
